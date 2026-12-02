@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
-    <title>법카로드</title>
+
+    <title>법카로드 | 회식 맛집 지도</title>
 
     <style>
         * {
@@ -14,66 +15,54 @@
 
         body {
             margin: 0;
-            background: #f5f7f6;
-            font-family: 'Pretendard', sans-serif;
-            color: #172b24;
+            font-family: Pretendard, Arial, sans-serif;
+            background: #f7f8fa;
+            color: #202b26;
         }
 
         header {
             background: white;
-            padding: 24px 32px;
+            padding: 20px 30px;
             border-bottom: 1px solid #e5e7eb;
         }
 
         h1 {
-            color: #16845d;
             margin: 0;
+            color: #16845d;
             font-size: 28px;
         }
 
         header p {
-            color: #6b7280;
+            margin: 8px 0 0;
+            color: #777;
             font-size: 14px;
         }
 
-        main {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        .hero {
-            background: #123c2e;
-            color: white;
-            border-radius: 24px;
-            padding: 40px;
-        }
-
-        .hero h2 {
-            font-size: 32px;
-            line-height: 1.5;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(180px, 1fr));
-            gap: 16px;
-            margin-top: 24px;
-        }
-
-        .card {
+        .toolbar {
+            padding: 15px 30px;
             background: white;
-            padding: 24px;
-            border-radius: 16px;
-            border: 1px solid #e5e7eb;
+            display: flex;
+            gap: 10px;
         }
 
-        .card strong {
-            display: block;
-            font-size: 32px;
+        .region {
+            background: #e7f4ed;
             color: #16845d;
-            margin-top: 12px;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        #map {
+            width: 100%;
+            height: calc(100dvh - 160px);
+            min-height: 400px;
+        }
+
+        #status {
+            padding: 10px 20px;
+            font-size: 13px;
+            color: #777;
         }
     </style>
 </head>
@@ -82,39 +71,64 @@
 
     <header>
         <h1>법카로드.</h1>
-        <p>공공기관 지출 데이터 기반 회식 장소 추천</p>
+        <p>실제 공공기관 지출 기록으로 찾는 회식 맛집</p>
     </header>
 
-    <main>
-        <section class="hero">
-            <small>LAWCARD ROAD · WONJU</small>
-            <h2>
-                직장인들은<br>
-                어디에서 회식할까?
-            </h2>
-            <p>
-                실제 업무추진비 지출 기록으로
-                발견하는 회식 장소.
-            </p>
-        </section>
+    <div class="toolbar">
+        <span class="region">📍 강원특별자치도 원주시</span>
+    </div>
 
-        <section class="stats">
-            <div class="card">
-                분석 대상 가맹점
-                <strong>445</strong>
-            </div>
+    <div id="map"></div>
+    <div id="status">지도 연결 중...</div>
 
-            <div class="card">
-                높은 신뢰도 매칭 후보
-                <strong>192</strong>
-            </div>
+    <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=84e21770cc1a0ecac3fb4ec57d522df8&autoload=false"></script>
 
-            <div class="card">
-                서비스 지역
-                <strong>원주</strong>
-            </div>
-        </section>
-    </main>
+    <script>
+        const status = document.getElementById("status");
+
+        if (typeof kakao === "undefined" || !kakao.maps) {
+            status.textContent = "카카오맵 SDK 연결 실패";
+        } else {
+            kakao.maps.load(function () {
+
+                const container =
+                    document.getElementById("map");
+
+                const options = {
+                    center: new kakao.maps.LatLng(
+                        37.3422,
+                        127.9202
+                    ),
+                    level: 6
+                };
+
+                const map = new kakao.maps.Map(
+                    container,
+                    options
+                );
+
+                const zoomControl =
+                    new kakao.maps.ZoomControl();
+
+                map.addControl(
+                    zoomControl,
+                    kakao.maps.ControlPosition.RIGHT
+                );
+
+                const mapTypeControl =
+                    new kakao.maps.MapTypeControl();
+
+                map.addControl(
+                    mapTypeControl,
+                    kakao.maps.ControlPosition.TOPRIGHT
+                );
+
+                status.textContent =
+                    "카카오맵 정상 연결 · 원주시";
+
+            });
+        }
+    </script>
 
 </body>
 </html>
