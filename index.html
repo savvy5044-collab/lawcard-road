@@ -1,134 +1,19 @@
-
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>법카로드 | 회식 맛집 지도</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Pretendard, Arial, sans-serif;
-            background: #f7f8fa;
-            color: #202b26;
-        }
-
-        header {
-            background: white;
-            padding: 20px 30px;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        h1 {
-            margin: 0;
-            color: #16845d;
-            font-size: 28px;
-        }
-
-        header p {
-            margin: 8px 0 0;
-            color: #777;
-            font-size: 14px;
-        }
-
-        .toolbar {
-            padding: 15px 30px;
-            background: white;
-            display: flex;
-            gap: 10px;
-        }
-
-        .region {
-            background: #e7f4ed;
-            color: #16845d;
-            padding: 10px 18px;
-            border-radius: 20px;
-            font-weight: bold;
-        }
-
-        #map {
-            width: 100%;
-            height: calc(100dvh - 160px);
-            min-height: 400px;
-        }
-
-        #status {
-            padding: 10px 20px;
-            font-size: 13px;
-            color: #777;
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        <h1>법카로드.</h1>
-        <p>실제 공공기관 지출 기록으로 찾는 회식 맛집</p>
-    </header>
-
-    <div class="toolbar">
-        <span class="region">📍 강원특별자치도 원주시</span>
-    </div>
-
-    <div id="map"></div>
-    <div id="status">지도 연결 중...</div>
-
-    <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=84e21770cc1a0ecac3fb4ec57d522df8&autoload=false"></script>
-
-    <script>
-        const status = document.getElementById("status");
-
-        if (typeof kakao === "undefined" || !kakao.maps) {
-            status.textContent = "카카오맵 SDK 연결 실패";
-        } else {
-            kakao.maps.load(function () {
-
-                const container =
-                    document.getElementById("map");
-
-                const options = {
-                    center: new kakao.maps.LatLng(
-                        37.3422,
-                        127.9202
-                    ),
-                    level: 6
-                };
-
-                const map = new kakao.maps.Map(
-                    container,
-                    options
-                );
-
-                const zoomControl =
-                    new kakao.maps.ZoomControl();
-
-                map.addControl(
-                    zoomControl,
-                    kakao.maps.ControlPosition.RIGHT
-                );
-
-                const mapTypeControl =
-                    new kakao.maps.MapTypeControl();
-
-                map.addControl(
-                    mapTypeControl,
-                    kakao.maps.ControlPosition.TOPRIGHT
-                );
-
-                status.textContent =
-                    "카카오맵 정상 연결 · 원주시";
-
-            });
-        }
-    </script>
-
-</body>
-</html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>법카로드 | 원주</title><style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;color:#20352b;background:#f5f7f5}header{background:#173d30;color:white;padding:20px 28px;display:flex;justify-content:space-between;align-items:center}h1,h2,p{margin:0}header p{color:#c2dbce;margin-top:5px}.controls{padding:16px 24px;background:white;border-bottom:1px solid #ddd}.tabs,.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}button,input,select{font:inherit;border:1px solid #ccd5cf;border-radius:8px;padding:10px;background:white;color:inherit}button{cursor:pointer}button.active{background:#226b4d;color:white;border-color:#226b4d}.filters input{min-width:150px;flex:1}.stats{display:flex;gap:24px;padding:12px 24px;background:#e8f1eb;flex-wrap:wrap}.stats b{font-size:18px}main{display:grid;grid-template-columns:380px 1fr;height:calc(100dvh - 245px);min-height:450px}.sidebar{overflow:auto;background:white;border-right:1px solid #ddd}.listhead{padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:white;z-index:2}.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e5eae6;border-radius:0;padding:17px}.item:hover,.item.selected{background:#e8f3eb}.name{font-size:17px;font-weight:750}.muted{color:#63736b;font-size:12px;margin:5px 0}.numbers{display:flex;gap:15px;margin-top:10px;flex-wrap:wrap}.count{color:#226b4d;font-weight:bold;float:right}.mapwrap{position:relative;min-width:0}#map{width:100%;height:100%;background:#e5eae5}.pin{background:#226b4d;color:white;border:2px solid white;border-radius:50%;min-width:32px;height:32px;padding:4px;box-shadow:0 2px 6px #0004;font-weight:bold}.pin.hot{background:#bc553c}.pin.mid{background:#a66c19}#detail{position:absolute;bottom:16px;left:16px;right:16px;max-width:420px;background:white;padding:18px;border-radius:12px;box-shadow:0 4px 20px #0003;z-index:3}#detail[hidden]{display:none}#close{float:right;padding:4px 10px}#detail p{margin:8px 0}#status{padding:8px 24px;color:#5b6b62;font-size:12px}footer{padding:12px 24px;color:#5b6b62;font-size:12px}a{color:#226b4d}@media(max-width:760px){header{padding:14px}main{display:flex;flex-direction:column;height:auto;min-height:0}.mapwrap{order:-1;height:45vh;min-height:280px}.sidebar{max-height:none}.controls,.stats{padding:12px}.filters select{max-width:100%}.listhead{position:static}#detail{bottom:8px;left:8px;right:8px}}
+</style></head><body><header><div><h1>법카로드</h1><p>공공기관 결제 기록으로 찾는 회식 장소</p></div><b>원주시</b></header><section class="controls"><div class="tabs" id="tabs"><button data-mode="meal" class="active">회식 추천</button><button data-mode="all">전체 식당</button><button data-mode="snack">간식·다과</button></div><div class="filters"><input id="search" placeholder="식당명 검색" aria-label="식당명 검색"><select id="area" aria-label="지역"><option value="">전체 지역</option></select><select id="category" aria-label="업종"><option value="">전체 업종</option></select><select id="budget" aria-label="예산"><option value="">예산 전체</option><option value="15000">1.5만원 이하</option><option value="20000">2만원 이하</option><option value="30000">3만원 이하</option><option value="40000">4만원 이하</option><option value="50000">5만원 이하</option></select><select id="people" aria-label="인원"><option value="">인원 전체</option><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select><button id="reset">초기화</button></div><label><input type="checkbox" id="bounds"> 지도 범위 내 검색</label></section><div class="stats"><span>등록 식당 <b id="total">–</b></span><span>회식 후보 <b id="meals">–</b></span><span>연결 결제 <b id="payments">–</b></span></div><div id="status" role="status">데이터 불러오는 중…</div><main><section class="sidebar"><div class="listhead"><b id="result">검색 결과</b><select id="sort" aria-label="정렬"><option value="count">결제 건수순</option><option value="amount">결제 금액순</option><option value="price">1인당 가격순</option><option value="people">기록 인원순</option></select></div><div id="list"></div></section><section class="mapwrap"><div id="map"></div><div id="detail" hidden><button id="close" aria-label="닫기">×</button><div id="detailbody"></div></div></section></main><footer>출처: 원주시청 업무추진비 공개자료, 소상공인시장진흥공단 상가정보. 식사 추정 기록 포함. 결제 건수는 방문 횟수와 다를 수 있으며, 과거 결제금액과 참석 인원은 현재 메뉴 가격·수용 인원·영업 여부를 보장하지 않습니다. 상호명 기반 자동 매칭에는 오류가 있을 수 있습니다.</footer>
+<script>
+const const CONFIG = {
+  url: "https://efurzenfnsicodokzxjb.supabase.co",
+  key: "sb_publishable_8o7CW--gNVeFamV6xnQwvw_iXsf49AW",
+  kakao: "84e21770cc1a0ecac3fb4ec57d522df8"
+};
+const $=id=>document.getElementById(id), fmt=v=>v==null?'정보 없음':Math.round(Number(v)).toLocaleString('ko-KR'), money=v=>v==null?'정보 없음':fmt(v)+'원', esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let rows=[],mode='meal',map=null,overlays=[],selected=null;
+const count=r=>Number(r[mode==='meal'?'meal_payment_count':mode==='snack'?'snack_payment_count':'payment_count']||0),amount=r=>Number(r[mode==='meal'?'meal_total_amount':mode==='snack'?'snack_total_amount':'total_amount']||0);
+function options(id,field){for(const v of [...new Set(rows.map(r=>r[field]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'))){$(id).add(new Option(v,v))}}
+function show(r){selected=r.restaurant_id; $('detail').hidden=false;$('detailbody').innerHTML=`<h2>${esc(r.restaurant_name)}</h2><p>${esc(r.service_category)} · ${esc(r.administrative_dong)}</p><p>${esc(r.road_address||r.address)}</p><p>전체 결제 ${fmt(r.payment_count)}건 · ${money(r.total_amount)}</p><p>식사 관련 ${fmt(r.meal_payment_count)}건 (명시 ${fmt(r.confirmed_meal_count)} / 추정 ${fmt(r.inferred_meal_count)})</p><p>식사 1인당 중앙값 ${money(r.meal_median_price_per_person)} · 표본 ${fmt(r.meal_price_sample_count)}건</p><p>최대 기록 인원 ${fmt(r.meal_max_headcount)}명 · 최근 식사 ${esc(r.meal_last_payment_date||'정보 없음')}</p><a target="_blank" rel="noopener noreferrer" href="https://map.kakao.com/link/search/${encodeURIComponent(r.restaurant_name+' '+(r.road_address||r.address||''))}">카카오맵에서 검색</a>`;document.querySelectorAll('.item').forEach(e=>e.classList.toggle('selected',Number(e.dataset.id)===Number(selected)));}
+function render(){const q=$('search').value.trim().toLowerCase(),b=Number($('budget').value),p=Number($('people').value),s=$('sort').value;let a=rows.filter(r=>count(r)>0&&(!q||r.restaurant_name.toLowerCase().includes(q))&&(!$('area').value||r.administrative_dong===$('area').value)&&(!$('category').value||r.service_category===$('category').value)&&(mode!=='meal'||((!b||(r.meal_median_price_per_person!=null&&Number(r.meal_median_price_per_person)<=b))&&(!p||(r.meal_max_headcount!=null&&Number(r.meal_max_headcount)>=p)))));if(map&&$('bounds').checked){const bounds=map.getBounds();a=a.filter(r=>bounds.contain(new kakao.maps.LatLng(r.latitude,r.longitude)))}a.sort((x,y)=>(s==='price'?(x.meal_median_price_per_person??Infinity)-(y.meal_median_price_per_person??Infinity):s==='people'?(y.meal_max_headcount??-1)-(x.meal_max_headcount??-1):s==='amount'?amount(y)-amount(x):count(y)-count(x))||count(y)-count(x)||amount(y)-amount(x)||x.restaurant_id-y.restaurant_id);$('result').textContent=`검색 결과 ${a.length}개`;$('list').replaceChildren();if(!a.length)$('list').textContent='조건에 맞는 식당이 없습니다.';a.forEach((r,i)=>{const el=document.createElement('button');el.className='item'+(selected===r.restaurant_id?' selected':'');el.dataset.id=r.restaurant_id;el.innerHTML=`<span class="count">${fmt(count(r))}건</span><span class="name">${i+1}. ${esc(r.restaurant_name)}</span><div class="muted">${esc(r.administrative_dong)} · ${esc(r.service_category)}</div><div class="numbers">${mode==='meal'?`<span>1인당 ${money(r.meal_median_price_per_person)}</span><span>최대 기록 ${r.meal_max_headcount==null?'정보 없음':fmt(r.meal_max_headcount)+'명'}</span>`:`<span>결제 총액 ${money(amount(r))}</span>`}</div>${mode==='meal'?`<div class="muted">가격 표본 ${fmt(r.meal_price_sample_count)}건 · 추정 식사 ${fmt(r.inferred_meal_count)}건</div>`:''}`;el.onclick=()=>{show(r);if(map)map.panTo(new kakao.maps.LatLng(r.latitude,r.longitude))};$('list').append(el)});if(selected!=null&&!a.some(r=>r.restaurant_id===selected)){$('detail').hidden=true;selected=null}overlays.forEach(o=>o.setMap(null));overlays=[];if(map)a.forEach(r=>{const pin=document.createElement('button');pin.className='pin '+(count(r)>=5?'hot':count(r)>=3?'mid':'');pin.textContent=count(r);pin.title=r.restaurant_name;pin.onclick=()=>show(r);overlays.push(new kakao.maps.CustomOverlay({map,position:new kakao.maps.LatLng(r.latitude,r.longitude),content:pin,yAnchor:0.5}))})}
+function setMode(m){mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));for(const id of ['budget','people'])$(id).disabled=m!=='meal';if(m!=='meal'&&['price','people'].includes($('sort').value))$('sort').value='count';for(const o of $('sort').options)if(['price','people'].includes(o.value))o.disabled=m!=='meal';render()}
+for(const id of ['search','area','category','budget','people','sort','bounds'])$(id).addEventListener(id==='search'?'input':'change',render);document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$('reset').onclick=()=>{for(const id of ['search','area','category','budget','people'])$(id).value='';$('sort').value='count';$('bounds').checked=false;setMode('meal')};$('close').onclick=()=>{$('detail').hidden=true;selected=null;render()};
+async function loadData(){try{let start=0;while(true){const res=await fetch(CONFIG.url.replace(/\/$/,'')+'/rest/v1/public_restaurant_stats?select=*&order=restaurant_id.asc&offset='+start+'&limit=500',{headers:{apikey:CONFIG.key}});if(!res.ok)throw Error('HTTP '+res.status);const batch=await res.json();rows.push(...batch);if(batch.length<500)break;start+=batch.length}options('area','administrative_dong');options('category','service_category');$('total').textContent=fmt(rows.length);$('meals').textContent=fmt(rows.filter(r=>r.is_meal_candidate).length);$('payments').textContent=fmt(rows.reduce((a,r)=>a+Number(r.payment_count),0));$('status').textContent='원주시청 공개 결제 기록 기반 · 식사 추정 포함';render()}catch(e){$('status').textContent='데이터 조회 실패: '+e.message+' — URL 및 공개 키를 확인하세요.'}}
+function loadMap(){const script=document.createElement('script');script.src='https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey='+encodeURIComponent(CONFIG.kakao);script.onload=()=>{if(!window.kakao?.maps){$('map').textContent='지도 키 및 등록 도메인을 확인하세요.';return}kakao.maps.load(()=>{map=new kakao.maps.Map($('map'),{center:new kakao.maps.LatLng(37.3422,127.9202),level:7});kakao.maps.event.addListener(map,'idle',()=>{if($('bounds').checked)render()});render()})};script.onerror=()=>{$('map').textContent='지도 로딩 실패. 카카오 JavaScript 키와 도메인을 확인하세요.'};document.head.append(script)}loadData();loadMap();
+</script></body></html>
