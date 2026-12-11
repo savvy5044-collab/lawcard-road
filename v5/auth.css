@@ -1,0 +1,141 @@
+
+.auth-shell {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #f7f6fb;
+    box-sizing: border-box;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 36px;
+    border: 1px solid #e5e2ef;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 12px 40px rgba(40,30,80,.07);
+    box-sizing: border-box;
+}
+
+.auth-brand {
+    color: #6245ed;
+    font-weight: 800;
+    font-size: 23px;
+    letter-spacing: -1px;
+    margin-bottom: 32px;
+}
+
+.auth-card h1 {
+    font-size: 29px;
+    line-height: 1.4;
+    letter-spacing: -1.5px;
+    margin: 0 0 12px;
+    color: #20202b;
+}
+
+.auth-description {
+    color: #777482;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.auth-field {
+    display: block;
+    margin-bottom: 16px;
+}
+
+.auth-field span {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.auth-field input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dedce8;
+    border-radius: 9px;
+    font: inherit;
+    box-sizing: border-box;
+    background: #fff;
+    color: #20202b;
+}
+
+.auth-field input:focus {
+    outline: 2px solid #6245ed;
+    outline-offset: 1px;
+}
+
+.auth-submit {
+    width: 100%;
+    border: 0;
+    padding: 14px;
+    border-radius: 9px;
+    background: #6245ed;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-submit:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.auth-message {
+    min-height: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #b42318;
+    margin: 12px 0;
+}
+
+.auth-footer {
+    border-top: 1px solid #eceaf1;
+    padding-top: 18px;
+    margin-top: 20px;
+    color: #8b8795;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.private-session-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 9px 24px;
+    background: #f7f6fb;
+    border-bottom: 1px solid #e5e2ef;
+    font-size: 12px;
+    color: #777482;
+}
+
+.private-session-bar button {
+    border: 1px solid #dedce8;
+    border-radius: 6px;
+    padding: 6px 12px;
+    background: #fff;
+    color: #6245ed;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    .auth-shell {
+        padding: 16px;
+    }
+
+    .auth-card {
+        padding: 26px;
+    }
+
+    .auth-card h1 {
+        font-size: 25px;
+    }
+}

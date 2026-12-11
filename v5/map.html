@@ -1,0 +1,21 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>맛집 지도 | 법카로드</title><link rel="stylesheet" href="style.css?v=516b">
+<link rel="stylesheet" href="auth.css">
+<style>
+[hidden] { display: none !important; }
+</style>
+</head>
+<body data-page="map">
+<div id="auth-root"><main class="auth-shell"><p>접근 권한 확인 중…</p></main></div>
+<div id="protected-root" hidden>
+<header><a href="index.html"><strong>법카로드.</strong></a><nav><a href="map.html">맛집 지도</a><a href="ranking.html">랭킹</a><a href="planner.html">회식 플래너</a><a href="compare.html">비교</a><a href="institutions.html">기관 탐색</a><a href="insights.html">인사이트</a><a href="favorites.html">저장</a><a href="about.html">데이터 안내</a></nav></header><main id="app"></main><footer>법카로드 V5 · 공개 업무추진비 기반 · 현재 가격 및 매장 수용 인원 보장 아님</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=5-map-fix-2"></script>
+<script src="auth.js"></script>
+<script src="data.js"></script>
+<script src="rpc-adapter.js?v=5-map-fix-2"></script>
+<script src="auth-gate.js"></script>
+
+</body>
+</html>
