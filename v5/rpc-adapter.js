@@ -154,6 +154,72 @@
 
     function normalizeResponse(name, data) {
 
+
+        // V5-37: explicit response contracts
+
+        function requireRows(value, keys) {
+
+            if (Array.isArray(value)) {
+                return value;
+            }
+
+            for (const key of keys) {
+                if (Array.isArray(value?.[key])) {
+                    return value[key];
+                }
+            }
+
+            throw new Error(
+                "서버 응답 형식 오류: " + name
+                + " / fields: "
+                + Object.keys(value || {}).join(", ")
+            );
+        }
+
+        if (
+            name === "lawcard_search_v5" ||
+            name === "lawcard_planner_v5"
+        ) {
+
+            const rows = requireRows(data, ["rows"]);
+
+            const total = Number(
+                data?.total_results ??
+                data?.total_count ??
+                rows[0]?.total_results ??
+                rows[0]?.total_count ??
+                (Array.isArray(data) ? rows.length : NaN)
+            );
+
+            if (!Number.isFinite(total) || total < 0) {
+                throw new Error(
+                    "전체 검색 결과 수를 확인할 수 없습니다."
+                );
+            }
+
+            return {
+                rows: rows.map(normalizeRow),
+                total_results: total
+            };
+        }
+
+        if (name === "lawcard_regions_v5") {
+
+            return requireRows(
+                data,
+                ["rows", "regions", "items"]
+            ).map(normalizeRow);
+        }
+
+        if (name === "lawcard_organizations_v5") {
+
+            return requireRows(
+                data,
+                ["rows", "organizations", "items"]
+            ).map(normalizeRow);
+        }
+
+
         // V5_MAP_RESPONSE_COMPATIBILITY
         if (name === "lawcard_map_v5") {
             const rows = Array.isArray(data?.rows)
