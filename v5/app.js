@@ -114,11 +114,16 @@ function restaurantContent(r){
     );
 
     const mapLinks = [
-        ["네이버지도", links.naver_map_url ||
+        ["네이버지도 검색", links.naver_map_url ||
             "https://map.naver.com/p/search/" + q],
-        ["카카오맵", links.kakao_map_url ||
+        [
+            /^https:\/\/place\.map\.kakao\.com\/\d+\/?$/
+                .test(String(links.kakao_map_url || ""))
+                ? "카카오맵 장소 보기"
+                : "카카오맵 검색",
+            links.kakao_map_url ||
             "https://map.kakao.com/?q=" + q],
-        ["구글지도", links.google_map_url ||
+        ["구글지도 검색", links.google_map_url ||
             "https://www.google.com/maps/search/?api=1&query=" + q]
     ].map(([label,url]) => {
         const href = safeUrl(url);
@@ -127,7 +132,12 @@ function restaurantContent(r){
                  target="_blank" rel="noopener noreferrer">
                  ${label} ↗</a>`
             : "";
-    }).join("");
+    }).join("") + `
+        <p class="muted">
+            지도 검색 결과는 실제 영업 여부를
+            보장하지 않습니다.
+            방문 전 상호와 주소를 확인하세요.
+        </p>`;
 
     const representative = [...new Set([
         d.representative_menu,
