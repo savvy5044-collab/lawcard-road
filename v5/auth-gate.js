@@ -203,7 +203,7 @@
 
         const script = document.createElement("script");
 
-        script.src = "app.js?v=516b";
+        script.src = "app.js?v=b31f614cf3f1";
 
         script.onerror = () => {
             const app = document.getElementById("app");
